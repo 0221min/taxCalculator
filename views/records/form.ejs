@@ -1,0 +1,68 @@
+<section class="page-heading narrow">
+  <div>
+    <p class="eyebrow">Daily Summary</p>
+    <h1><%= locals.title %></h1>
+    <p>개별 판매 건이 아니라 당일 합산 금액만 입력합니다.</p>
+  </div>
+</section>
+
+<form action="<%= action %>" method="POST" class="entry-form">
+  <label for="recordDate">날짜</label>
+  <input
+    type="date"
+    name="recordDate"
+    id="recordDate"
+    value="<%= record ? record.dateKey : new Date().toISOString().slice(0, 10) %>"
+    required
+  >
+
+  <label for="salesAmount">당일 매출 합계</label>
+  <input
+    type="text"
+    name="salesAmount"
+    id="salesAmount"
+    class="money-input"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder="0"
+    data-korean-target="salesAmountKorean"
+    value="<%= record ? Number(record.salesAmount || 0).toLocaleString('ko-KR') : '' %>"
+  >
+  <div id="salesAmountKorean" class="amount-korean"></div>
+
+  <label for="purchaseAmount">당일 매입 합계</label>
+  <input
+    type="text"
+    name="purchaseAmount"
+    id="purchaseAmount"
+    class="money-input"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder="0"
+    data-korean-target="purchaseAmountKorean"
+    value="<%= record ? Number(record.purchaseAmount || 0).toLocaleString('ko-KR') : '' %>"
+  >
+  <div id="purchaseAmountKorean" class="amount-korean"></div>
+
+  <label for="expenseAmount">당일 기타 비용</label>
+  <input
+    type="text"
+    name="expenseAmount"
+    id="expenseAmount"
+    class="money-input"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder="0"
+    data-korean-target="expenseAmountKorean"
+    value="<%= record ? Number(record.expenseAmount || 0).toLocaleString('ko-KR') : '' %>"
+  >
+  <div id="expenseAmountKorean" class="amount-korean"></div>
+
+  <label for="memo">메모</label>
+  <textarea name="memo" id="memo" rows="4"><%= record ? record.memo : "" %></textarea>
+
+  <div class="form-actions">
+    <a href="/records" class="button">목록</a>
+    <button type="submit" class="button primary"><%= buttonText %></button>
+  </div>
+</form>

@@ -1,0 +1,20 @@
+{
+  "name": "tax-calculator",
+  "version": "1.0.0",
+  "description": "Daily sales, purchase, profit, and estimated tax calculator",
+  "main": "app.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-async-handler": "^1.2.0",
+    "express-ejs-layouts": "^2.5.1",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.5.0"
+  }
+}

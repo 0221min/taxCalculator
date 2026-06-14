@@ -1,0 +1,439 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f3ef;
+  color: #171717;
+  font-family: Arial, "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid #ded8ce;
+}
+
+.site-logo {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.site-nav {
+  display: flex;
+  gap: 18px;
+  font-weight: 700;
+}
+
+.site-nav a {
+  padding: 8px 0;
+}
+
+.site-main {
+  padding-top: 36px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.page-heading.narrow {
+  max-width: 720px;
+}
+
+.page-heading h1 {
+  margin: 0 0 10px;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #5d5a53;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #1d1d1d;
+  background: #ffffff;
+  color: #1d1d1d;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.button.primary {
+  background: #1d1d1d;
+  color: #ffffff;
+}
+
+.button.small {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.button.danger {
+  border-color: #a92727;
+  background: #a92727;
+  color: #ffffff;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.period-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 6px;
+  border: 1px solid #ded8ce;
+  background: #ffffff;
+}
+
+.period-arrow {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0ece5;
+  color: #171717;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.period-arrow:hover {
+  background: #171717;
+  color: #ffffff;
+}
+
+.period-current {
+  min-width: 190px;
+  padding: 0 14px;
+  text-align: center;
+}
+
+.period-current span {
+  display: block;
+  color: #6b665d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.period-current strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.summary-card {
+  border: 1px solid #ded8ce;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.summary-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: #6b665d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.summary-card strong {
+  font-size: 25px;
+}
+
+.summary-card.accent {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.summary-card.accent span {
+  color: #d5f3ed;
+}
+
+.income-tax-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: -12px 0 32px;
+}
+
+.tax-focus-card {
+  border: 1px solid #ded8ce;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.tax-focus-card span {
+  display: block;
+  margin-bottom: 8px;
+  color: #625e55;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.tax-focus-card strong {
+  display: block;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.tax-focus-card p {
+  margin: 10px 0 0;
+  color: #6b665d;
+  font-size: 14px;
+}
+
+.tax-focus-card.total {
+  border-color: #0f766e;
+  background: #ecf7f4;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.section-title a {
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #ded8ce;
+}
+
+.data-table th,
+.data-table td {
+  padding: 14px;
+  border-bottom: 1px solid #ece6db;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table th {
+  background: #ebe5db;
+  font-size: 14px;
+}
+
+.data-table a {
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.muted {
+  color: #6b665d;
+  font-size: 13px;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row-actions form {
+  margin: 0;
+}
+
+.explain-panel {
+  border: 1px solid #ded8ce;
+  background: #ffffff;
+  padding: 20px;
+}
+
+.explain-panel.full {
+  margin-bottom: 24px;
+}
+
+.explain-panel h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+
+.explain-panel dl {
+  margin: 0 0 18px;
+}
+
+.explain-panel dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ece6db;
+}
+
+.explain-panel dt {
+  color: #625e55;
+  font-weight: 700;
+}
+
+.explain-panel dd {
+  margin: 0;
+  font-weight: 900;
+}
+
+.entry-form {
+  max-width: 720px;
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid #ded8ce;
+  background: #ffffff;
+}
+
+.entry-form label {
+  font-weight: 800;
+}
+
+.entry-form input,
+.entry-form textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid #cfc8bd;
+  background: #ffffff;
+  color: #171717;
+  font: inherit;
+}
+
+.entry-form .money-input {
+  margin-bottom: 4px;
+  text-align: right;
+}
+
+.amount-korean {
+  min-height: 24px;
+  margin: 0 0 10px;
+  color: #0f766e;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.calculation-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calculation-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  background: #f5f3ef;
+}
+
+.total-line {
+  font-size: 20px;
+}
+
+.empty {
+  padding: 18px;
+  border: 1px solid #ded8ce;
+  background: #ffffff;
+  color: #625e55;
+}
+
+@media (max-width: 800px) {
+  .site-header,
+  .page-heading,
+  .section-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .site-nav {
+    flex-wrap: wrap;
+  }
+
+  .summary-grid,
+  .income-tax-grid,
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .period-toolbar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .period-current {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .data-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

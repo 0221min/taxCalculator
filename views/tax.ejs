@@ -1,0 +1,139 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">연간 및 반기 계산</p>
+    <h1>예상 세금 계산</h1>
+    <p>종합소득세는 선택 연도 전체 누적 소득 기준, 부가세는 상반기와 하반기로 나누어 계산합니다.</p>
+  </div>
+  <a href="/records/add" class="button primary">내역 추가</a>
+</section>
+
+<section class="period-toolbar" aria-label="조회 연도 선택">
+  <a href="/tax?year=<%= prevYear %>" class="period-arrow" aria-label="이전 연도">&lt;</a>
+  <div class="period-current">
+    <span>조회 연도</span>
+    <strong><%= selectedYear %>년</strong>
+  </div>
+  <a href="/tax?year=<%= nextYear %>" class="period-arrow" aria-label="다음 연도">&gt;</a>
+</section>
+
+<section class="summary-grid">
+  <article class="summary-card">
+    <span>연 매출</span>
+    <strong><%= formatKrw(summary.salesAmount) %></strong>
+  </article>
+  <article class="summary-card">
+    <span>연 매입·비용</span>
+    <strong><%= formatKrw(summary.purchaseAmount + summary.expenseAmount) %></strong>
+  </article>
+  <article class="summary-card">
+    <span>연 예상 소득</span>
+    <strong><%= formatKrw(summary.estimatedIncome) %></strong>
+  </article>
+  <article class="summary-card accent">
+    <span>연 예상 종합소득세</span>
+    <strong><%= formatKrw(summary.incomeTax.tax) %></strong>
+  </article>
+</section>
+
+<section class="income-tax-grid">
+  <article class="tax-focus-card">
+    <span>상반기 예상 소득세</span>
+    <strong><%= formatKrw(halfYearSummaries[0].summary.incomeTax.tax) %></strong>
+    <p>1월부터 6월까지의 예상 소득만 기준으로 계산했습니다.</p>
+  </article>
+  <article class="tax-focus-card">
+    <span>하반기 예상 소득세</span>
+    <strong><%= formatKrw(halfYearSummaries[1].summary.incomeTax.tax) %></strong>
+    <p>7월부터 12월까지의 예상 소득만 기준으로 계산했습니다.</p>
+  </article>
+  <article class="tax-focus-card total">
+    <span><%= selectedYear %>년 예상 종합소득세</span>
+    <strong><%= formatKrw(summary.incomeTax.tax) %></strong>
+    <p>선택 연도 전체 소득을 누적해서 구간별 세율을 적용했습니다.</p>
+  </article>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>반기별 예상 부가세</h2>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>기간</th>
+        <th>매출 부가세</th>
+        <th>매입·비용 부가세</th>
+        <th>예상 납부 부가세</th>
+        <th>계산 기준</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% halfYearSummaries.forEach(item => { %>
+        <tr>
+          <td><strong><%= item.label %></strong><br><span class="muted"><%= item.period %></span></td>
+          <td><%= formatKrw(item.summary.salesVat) %></td>
+          <td><%= formatKrw(item.summary.inputVat) %></td>
+          <td><%= formatKrw(item.summary.vatPayable) %></td>
+          <td>매출 부가세 - 매입·비용 부가세</td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<section class="explain-panel full">
+  <h2>종합소득세 계산 이유</h2>
+  <p>
+    <%= selectedYear %>년 전체 누적 예상 소득은 매출 공급가에서 매입 공급가와 비용 공급가를 뺀
+    <strong><%= formatKrw(summary.incomeTax.taxableIncome) %></strong>입니다.
+    아래 구간별 세율을 누진 방식으로 단순 적용했습니다.
+  </p>
+
+  <% if (summary.incomeTax.steps.length === 0) { %>
+    <p class="empty">예상 소득이 0원 이하라 종합소득세를 계산하지 않았습니다.</p>
+  <% } else { %>
+    <ul class="calculation-list">
+      <% summary.incomeTax.steps.forEach(step => { %>
+        <li>
+          <span><%= step.range %></span>
+          <strong><%= step.text %></strong>
+        </li>
+      <% }) %>
+    </ul>
+    <p class="total-line">예상 종합소득세: <strong><%= formatKrw(summary.incomeTax.tax) %></strong></p>
+  <% } %>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2><%= selectedYear %>년 월별 합계</h2>
+  </div>
+  <% if (monthlySummaries.length === 0) { %>
+    <p class="empty">계산할 내역이 없습니다.</p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>월</th>
+          <th>매출</th>
+          <th>매입</th>
+          <th>비용</th>
+          <th>예상 순이익</th>
+          <th>예상 부가세</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% monthlySummaries.forEach(item => { %>
+          <tr>
+            <td><a href="/?month=<%= item.month %>"><%= item.label %></a></td>
+            <td><%= formatKrw(item.summary.salesAmount) %></td>
+            <td><%= formatKrw(item.summary.purchaseAmount) %></td>
+            <td><%= formatKrw(item.summary.expenseAmount) %></td>
+            <td><%= formatKrw(item.summary.estimatedIncome) %></td>
+            <td><%= formatKrw(item.summary.vatPayable) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>

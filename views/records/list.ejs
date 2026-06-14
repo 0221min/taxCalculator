@@ -1,0 +1,44 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Daily Records</p>
+    <h1>일별 매입·매출 내역</h1>
+    <p>하루에 하나의 합산 내역만 저장합니다. 같은 날짜를 추가하면 기존 내역이 갱신됩니다.</p>
+  </div>
+  <a href="/records/add" class="button primary">내역 추가</a>
+</section>
+
+<% if (records.length === 0) { %>
+  <p class="empty">등록된 일별 내역이 없습니다.</p>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>날짜</th>
+        <th>매출</th>
+        <th>매입</th>
+        <th>비용</th>
+        <th>메모</th>
+        <th>관리</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% records.forEach(record => { %>
+        <tr>
+          <td><%= record.dateKey %></td>
+          <td><%= formatKrw(record.salesAmount) %></td>
+          <td><%= formatKrw(record.purchaseAmount) %></td>
+          <td><%= formatKrw(record.expenseAmount) %></td>
+          <td><%= record.memo || "-" %></td>
+          <td>
+            <div class="row-actions">
+              <a href="/records/<%= record._id %>/edit" class="button small">수정</a>
+              <form action="/records/<%= record._id %>?_method=DELETE" method="POST">
+                <button type="submit" class="button small danger">삭제</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

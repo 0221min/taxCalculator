@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= locals.title %> | Tax Calculator</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a href="/" class="site-logo">Tax Calculator</a>
+      <nav class="site-nav">
+        <a href="/">대시보드</a>
+        <a href="/records">일별 내역</a>
+        <a href="/records/add">내역 추가</a>
+        <a href="/tax">예상 세금</a>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <%- body %>
+    </main>
+  </div>
+  <script src="/js/money-input.js"></script>
+</body>
+</html>

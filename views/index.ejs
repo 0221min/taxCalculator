@@ -1,0 +1,122 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">월별 대시보드</p>
+    <h1>매입·매출 예상 세금 대시보드</h1>
+    <p>선택한 월의 일별 합산 내역을 기준으로 매출, 매입, 비용, 순이익을 계산합니다.</p>
+  </div>
+  <a href="/records/add" class="button primary">오늘 내역 추가</a>
+</section>
+
+<section class="period-toolbar" aria-label="조회 월 선택">
+  <a href="/?month=<%= prevMonth %>" class="period-arrow" aria-label="이전 월">&lt;</a>
+  <div class="period-current">
+    <span>조회 월</span>
+    <strong><%= selectedMonthLabel %></strong>
+  </div>
+  <a href="/?month=<%= nextMonth %>" class="period-arrow" aria-label="다음 월">&gt;</a>
+</section>
+
+<section class="summary-grid">
+  <article class="summary-card">
+    <span>월 매출</span>
+    <strong><%= formatKrw(summary.salesAmount) %></strong>
+  </article>
+  <article class="summary-card">
+    <span>월 매입</span>
+    <strong><%= formatKrw(summary.purchaseAmount) %></strong>
+  </article>
+  <article class="summary-card">
+    <span>월 비용</span>
+    <strong><%= formatKrw(summary.expenseAmount) %></strong>
+  </article>
+  <article class="summary-card accent">
+    <span>월 예상 순이익</span>
+    <strong><%= formatKrw(summary.estimatedIncome) %></strong>
+  </article>
+</section>
+
+<section class="content-grid">
+  <div>
+    <div class="section-title">
+      <h2><%= selectedMonthLabel %> 일별 내역</h2>
+      <a href="/records">전체 보기</a>
+    </div>
+    <% if (records.length === 0) { %>
+      <p class="empty">선택한 월에 등록된 내역이 없습니다.</p>
+    <% } else { %>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>날짜</th>
+            <th>매출</th>
+            <th>매입</th>
+            <th>비용</th>
+            <th>순이익</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% records.forEach(record => { %>
+            <tr>
+              <td><%= record.dateKey %></td>
+              <td><%= formatKrw(record.salesAmount) %></td>
+              <td><%= formatKrw(record.purchaseAmount) %></td>
+              <td><%= formatKrw(record.expenseAmount) %></td>
+              <td><%= formatKrw(record.salesAmount - record.purchaseAmount - record.expenseAmount) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+
+  <aside class="explain-panel">
+    <h2>선택 월 예상 계산</h2>
+    <dl>
+      <div>
+        <dt>상반기 예상 부가세</dt>
+        <dd><%= formatKrw(halfYearSummaries[0].summary.vatPayable) %></dd>
+      </div>
+      <div>
+        <dt>하반기 예상 부가세</dt>
+        <dd><%= formatKrw(halfYearSummaries[1].summary.vatPayable) %></dd>
+      </div>
+      <div>
+        <dt><%= selectedMonthLabel %>까지 누적 소득세</dt>
+        <dd><%= formatKrw(cumulativeSummary.incomeTax.tax) %></dd>
+      </div>
+    </dl>
+  </aside>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>최근 월별 요약</h2>
+    <a href="/tax">연간 세금 계산 보기</a>
+  </div>
+  <% if (monthlySummaries.length === 0) { %>
+    <p class="empty">월별 요약을 만들 데이터가 없습니다.</p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>월</th>
+          <th>매출</th>
+          <th>매입</th>
+          <th>비용</th>
+          <th>예상 순이익</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% monthlySummaries.forEach(item => { %>
+          <tr>
+            <td><a href="/?month=<%= item.month %>"><%= item.label %></a></td>
+            <td><%= formatKrw(item.summary.salesAmount) %></td>
+            <td><%= formatKrw(item.summary.purchaseAmount) %></td>
+            <td><%= formatKrw(item.summary.expenseAmount) %></td>
+            <td><%= formatKrw(item.summary.estimatedIncome) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
